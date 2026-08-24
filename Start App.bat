@@ -8,9 +8,9 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 echo.
-echo ================================================
-echo   Receipt Analyzer - Starting Up
-echo ================================================
+echo ============================================================
+echo   Receipt Analyzer - Starting Up (Was made by Oleh Datsyk)
+echo ============================================================
 echo.
 
 REM ---- 1. Verify Python is installed ----

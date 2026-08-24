@@ -9,9 +9,9 @@ set -e
 cd "$(dirname "$0")"
 
 echo ""
-echo "================================================"
-echo "  Receipt Analyzer - Starting Up"
-echo "================================================"
+echo "============================================================"
+echo "  Receipt Analyzer - Starting Up (Was made by Oleh Datsyk)"
+echo "============================================================"
 echo ""
 
 # ---- 1. Verify Python is installed ----

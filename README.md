@@ -71,9 +71,9 @@ classic template-based OCR.
 
 ## Features
 
-| Feature             | Description                                                        |
-| -------------------- | ------------------------------------------------------------------- |
-| Receipt Upload       | Drag-and-drop or click-to-select image upload (JPEG, PNG, WebP, GIF) |
+| Feature             | Description                                                          |
+| -------------------- | --------------------------------------------------------------------|
+| Receipt Upload       | Drag-and-drop or click-to-select image upload (JPEG, PNG, WebP, GIF)|
 | OCR                  | Full text understanding of the receipt image via AI vision          |
 | Merchant Detection   | Store/business name and address                                     |
 | Date Detection       | Purchase date, normalized to ISO 8601                               |
@@ -92,19 +92,19 @@ The backend follows **Clean Architecture**: dependencies point inward, and
 business logic has no knowledge of FastAPI or SQLite.
 
 ```
-┌─────────────────────────────────────────────────────────────┐
+┌──────────────────────────────────────────────────────────────┐
 │  Presentation Layer            routes.py, static/, templates/│
-│  (HTTP, JSON, HTML/CSS/JS)                                    │
-├─────────────────────────────────────────────────────────────┤
-│  Application Layer             receipt_service.py             │
-│  (use cases / orchestration)   export_service.py               │
-├─────────────────────────────────────────────────────────────┤
-│  Domain Layer                  models.py                       │
-│  (entities & schemas)          exceptions.py                   │
-├─────────────────────────────────────────────────────────────┤
-│  Infrastructure Layer          ocr_service.py (OpenAI API)     │
-│  (external systems)            database.py   (SQLite)          │
-└─────────────────────────────────────────────────────────────┘
+│  (HTTP, JSON, HTML/CSS/JS)                                   │
+├──────────────────────────────────────────────────────────────┤
+│  Application Layer             receipt_service.py            │
+│  (use cases / orchestration)   export_service.py             │
+├──────────────────────────────────────────────────────────────┤
+│  Domain Layer                  models.py                     │
+│  (entities & schemas)          exceptions.py                 │
+├──────────────────────────────────────────────────────────────┤
+│  Infrastructure Layer          ocr_service.py (OpenAI API)   │
+│  (external systems)            database.py   (SQLite)        │
+└──────────────────────────────────────────────────────────────┘
 ```
 
 - **`models.py`** - Pydantic v2 domain models. `ReceiptExtraction` doubles as
@@ -132,21 +132,21 @@ spinning up a web server (see `tests/`).
 
 ```
 receipt-analyzer/
-├── main.py                 # FastAPI app entrypoint
-├── routes.py                # API route handlers
-├── receipt_service.py       # Use-case orchestration
-├── ocr_service.py           # OpenAI Responses API vision integration
-├── export_service.py        # JSON/CSV export logic
-├── database.py               # SQLite repository
-├── models.py                 # Pydantic v2 domain & API models
-├── config.py                  # Environment-based settings
-├── logger.py                  # Logging configuration
-├── exceptions.py              # Domain exception hierarchy
+├── main.py # FastAPI app entrypoint
+├── routes.py # API route handlers
+├── receipt_service.py # Use-case orchestration
+├── ocr_service.py # OpenAI Responses API vision integration
+├── export_service.py # JSON/CSV export logic
+├── database.py # SQLite repository
+├── models.py # Pydantic v2 domain & API models
+├── config.py # Environment-based settings
+├── logger.py # Logging configuration
+├── exceptions.py # Domain exception hierarchy
 ├── static/
-│   ├── style.css              # Dark/light theme styling
-│   └── app.js                  # Frontend logic (vanilla JS)
+│   ├── style.css # Dark/light theme styling
+│   └── app.js # Frontend logic (vanilla JS)
 ├── templates/
-│   └── index.html              # Single-page frontend
+│   └── index.html # Single-page frontend
 ├── tests/
 │   ├── conftest.py
 │   ├── test_models.py
@@ -156,9 +156,9 @@ receipt-analyzer/
 ├── requirements-dev.txt
 ├── .env.example
 ├── .gitignore
-├── Start App.bat               # Windows one-click launcher
-├── Start App (Mac).command     # macOS one-click launcher
-├── INSTRUCTION.md              # Beginner-friendly setup guide
+├── Start App.bat # Windows one-click launcher
+├── Start App (Mac).command # macOS one-click launcher
+├── INSTRUCTION.md # Beginner-friendly setup guide
 ├── README.md
 └── LICENSE
 ```
@@ -174,8 +174,8 @@ cd receipt-analyzer
 
 # 2. Create and activate a virtual environment
 python -m venv venv
-source venv/bin/activate        # macOS/Linux
-venv\Scripts\activate           # Windows
+source venv/bin/activate # macOS/Linux
+venv\Scripts\activate # Windows
 
 # 3. Install dependencies
 pip install -r requirements.txt
@@ -201,16 +201,16 @@ and VS Code from scratch), see **[INSTRUCTION.md](INSTRUCTION.md)**.
 All configuration is via environment variables, loaded from `.env`:
 
 | Variable              | Default         | Description                                      |
-| ---------------------- | --------------- | ------------------------------------------------- |
-| `OPENAI_API_KEY`       | *(required)*    | Your OpenAI API key                                |
-| `OPENAI_MODEL`         | `gpt-4o-mini`   | Vision-capable model used for extraction           |
-| `APP_ENV`              | `development`   | `development` enables auto-reload                  |
-| `LOG_LEVEL`            | `INFO`          | `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`     |
-| `DATABASE_PATH`        | `receipts.db`   | Path to the SQLite database file                   |
-| `MAX_UPLOAD_SIZE_MB`   | `10`            | Maximum accepted upload size                        |
-| `HOST`                 | `127.0.0.1`     | Bind address                                        |
-| `PORT`                 | `8000`          | Bind port                                            |
-| `CORS_ORIGINS`         | `*`             | Comma-separated allowed origins                      |
+| ---------------------- | --------------- | ------------------------------------------------|
+| `OPENAI_API_KEY`       | *(required)*    | Your OpenAI API key                             |
+| `OPENAI_MODEL`         | `gpt-4o-mini`   | Vision-capable model used for extraction        |
+| `APP_ENV`              | `development`   | `development` enables auto-reload               |
+| `LOG_LEVEL`            | `INFO`          | `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL` |
+| `DATABASE_PATH`        | `receipts.db`   | Path to the SQLite database file                |
+| `MAX_UPLOAD_SIZE_MB`   | `10`            | Maximum accepted upload size                    |
+| `HOST`                 | `127.0.0.1`     | Bind address                                    |
+| `PORT`                 | `8000`          | Bind port                                       |
+| `CORS_ORIGINS`         | `*`             | Comma-separated allowed origins                 |
 
 ## Running the Application
 
@@ -227,8 +227,8 @@ Interactive API documentation is available at `/docs` (Swagger UI) and
 
 ## API Reference
 
-| Method | Endpoint                              | Description                          |
-| ------ | -------------------------------------- | ------------------------------------- |
+| Method | Endpoint                              | Description                            |
+| ------ | -------------------------------------- | --------------------------------------|
 | GET    | `/api/health`                          | Health check                          |
 | POST   | `/api/receipts`                        | Upload and analyze a receipt image    |
 | GET    | `/api/receipts`                        | List receipt history                  |
