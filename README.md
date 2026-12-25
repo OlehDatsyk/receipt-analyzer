@@ -5,6 +5,7 @@ receipt and get back structured, machine-readable data - merchant, date,
 currency, tax, line items, and total - extracted directly from the image by
 an AI vision model, no manual data entry required.
 
+[![CI](https://github.com/OlehDatsyk/receipt-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/OlehDatsyk/receipt-analyzer/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![FastAPI](https://img.shields.io/badge/framework-FastAPI-009688)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
@@ -247,6 +248,8 @@ pytest -v
 Tests cover the domain models, the SQLite repository, and the export
 service - the layers that contain actual business logic. No test suite
 calls the live OpenAI API, so tests run offline and free of charge.
+GitHub Actions runs the same suite on every push and pull request to `main`
+(see `.github/workflows/ci.yml`).
 
 ## Security Notes
 
