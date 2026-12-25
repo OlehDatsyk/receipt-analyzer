@@ -1,7 +1,7 @@
-fastapi==0.115.6
+fastapi==0.168.5
 uvicorn[standard]==0.32.1
 pydantic==2.10.3
 pydantic-settings==2.7.0
 openai==2.46.0
-python-multipart==0.0.19
-python-dotenv==1.0.1
+python-multipart==0.0.37
+python-dotenv==1.2.4
